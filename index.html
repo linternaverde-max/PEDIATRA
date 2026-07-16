@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kardex Pediátrico | Clínica</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <nav class="sidebar">
+            <div class="logo">
+                <i class="fa-solid fa-baby"></i>
+                <span>KardexPedia</span>
+            </div>
+            <ul class="nav-links">
+                <li class="active" data-target="dashboard-section"><i class="fa-solid fa-chart-pie"></i> Dashboard</li>
+                <li data-target="patient-section"><i class="fa-solid fa-user-plus"></i> Paciente Nuevo</li>
+                <li data-target="consultation-section"><i class="fa-solid fa-stethoscope"></i> Consulta</li>
+                <li data-target="history-section"><i class="fa-solid fa-notes-medical"></i> Historial</li>
+                <li data-target="appointments-section"><i class="fa-solid fa-calendar-check"></i> Citas Futuras</li>
+            </ul>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="top-header">
+                <h1>Bienvenido, Dr(a).</h1>
+                <div class="patient-selector">
+                    <select id="active-patient-select">
+                        <option value="">Seleccione un paciente...</option>
+                    </select>
+                </div>
+            </header>
+
+            <div class="content-sections">
+                <!-- Dashboard Section -->
+                <section id="dashboard-section" class="section active">
+                    <div class="dashboard-cards">
+                        <div class="card stat-card">
+                            <div class="icon bg-blue"><i class="fa-solid fa-users"></i></div>
+                            <div class="info">
+                                <h3>Total Pacientes</h3>
+                                <p id="total-patients-count">0</p>
+                            </div>
+                        </div>
+                        <div class="card stat-card">
+                            <div class="icon bg-green"><i class="fa-solid fa-calendar-day"></i></div>
+                            <div class="info">
+                                <h3>Consultas de Hoy</h3>
+                                <p>0</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="dashboard-welcome">
+                        <h2>Gestión de Kardex Pediátrico</h2>
+                        <p>Seleccione un paciente en el menú superior o registre uno nuevo para comenzar.</p>
+                        <img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Pediatric care" class="welcome-img">
+                    </div>
+                </section>
+
+                <!-- Patient Registration Section -->
+                <section id="patient-section" class="section">
+                    <h2 class="section-title"><i class="fa-solid fa-id-card"></i> Datos Personales del Paciente</h2>
+                    <form id="patient-form" class="glass-form">
+                        <div class="form-grid">
+                            <div class="input-group">
+                                <label>Nombre del Paciente</label>
+                                <input type="text" id="p-name" required placeholder="Ej. Juan Pérez">
+                            </div>
+                            <div class="input-group">
+                                <label>Fecha de Nacimiento</label>
+                                <input type="date" id="p-dob" required>
+                            </div>
+                            <div class="input-group">
+                                <label>Edad</label>
+                                <input type="text" id="p-age" readonly placeholder="Calculada automáticamente">
+                            </div>
+                            <div class="input-group">
+                                <label>Género</label>
+                                <select id="p-gender" required>
+                                    <option value="Niña">Niña</option>
+                                    <option value="Niño">Niño</option>
+                                </select>
+                            </div>
+                            <div class="input-group full-width">
+                                <label>Nombre del Padre / Madre / Tutor</label>
+                                <input type="text" id="p-tutor" required placeholder="Ej. María López">
+                            </div>
+                            <div class="input-group full-width">
+                                <label>Dirección de Residencia</label>
+                                <input type="text" id="p-address" required placeholder="Calle, Número, Colonia...">
+                            </div>
+                            <div class="input-group">
+                                <label>Teléfono de Contacto</label>
+                                <input type="tel" id="p-phone" required placeholder="Ej. 555-1234">
+                            </div>
+                        </div>
+                        
+                        <h3 class="subsection-title">Antecedentes Clínicos</h3>
+                        <div class="input-group full-width">
+                            <textarea id="p-history" rows="3" placeholder="Alergias, cirugías, condiciones previas..."></textarea>
+                        </div>
+                        
+                        <button type="submit" class="btn primary-btn"><i class="fa-solid fa-save"></i> Guardar Paciente</button>
+                    </form>
+                </section>
+
+                <!-- Consultation Section -->
+                <section id="consultation-section" class="section">
+                    <h2 class="section-title"><i class="fa-solid fa-stethoscope"></i> Nueva Consulta</h2>
+                    <div id="no-patient-consultation" class="alert warning">
+                        <i class="fa-solid fa-triangle-exclamation"></i> Seleccione un paciente en la parte superior primero.
+                    </div>
+                    <form id="consultation-form" class="glass-form hidden">
+                        <div class="form-grid">
+                            <div class="input-group">
+                                <label>Fecha de la Consulta</label>
+                                <input type="date" id="c-date" required>
+                            </div>
+                            <div class="input-group">
+                                <label>Motivo de la Visita</label>
+                                <input type="text" id="c-reason" required placeholder="Ej. Fiebre y tos">
+                            </div>
+
+                            <div class="input-group full-width diseases-container">
+                                <label>Enfermedades Frecuentes (Diagnóstico Preliminar)</label>
+                                <div class="disease-tags" id="frequent-diseases-list">
+                                    <!-- Populated by JS -->
+                                </div>
+                            </div>
+
+                            <div class="input-group">
+                                <label>Peso (kg)</label>
+                                <input type="number" step="0.1" id="c-weight" placeholder="Ej. 12.5">
+                            </div>
+                            <div class="input-group">
+                                <label>Talla (cm)</label>
+                                <input type="number" step="0.1" id="c-height" placeholder="Ej. 90">
+                            </div>
+                            <div class="input-group">
+                                <label>Temperatura (°C)</label>
+                                <input type="number" step="0.1" id="c-temp" placeholder="Ej. 38.5">
+                            </div>
+
+                            <div class="input-group full-width">
+                                <label>¿Qué se le realizó en consulta?</label>
+                                <textarea id="c-actions" rows="3" required placeholder="Exploración física, aplicación de vacuna..."></textarea>
+                            </div>
+                            
+                            <div class="input-group full-width">
+                                <label>Medicamentos Recetados</label>
+                                <textarea id="c-meds" rows="2" placeholder="Paracetamol 100mg cada 8 hrs..."></textarea>
+                            </div>
+
+                            <div class="input-group full-width">
+                                <label>Estudios Solicitados</label>
+                                <textarea id="c-studies" rows="2" placeholder="Biometría hemática..."></textarea>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn primary-btn"><i class="fa-solid fa-check"></i> Registrar Consulta</button>
+                    </form>
+                </section>
+
+                <!-- History Section -->
+                <section id="history-section" class="section">
+                    <h2 class="section-title"><i class="fa-solid fa-book-medical"></i> Historial Clínico</h2>
+                    <div id="no-patient-history" class="alert warning">
+                        <i class="fa-solid fa-triangle-exclamation"></i> Seleccione un paciente en la parte superior primero.
+                    </div>
+                    <div id="patient-history-container" class="hidden">
+                        <div class="patient-summary card">
+                            <h3 id="hist-name">Nombre del Paciente</h3>
+                            <p><strong>Edad:</strong> <span id="hist-age"></span></p>
+                            <p><strong>Tutor:</strong> <span id="hist-tutor"></span></p>
+                            <p><strong>Antecedentes:</strong> <span id="hist-bg"></span></p>
+                        </div>
+                        
+                        <div class="timeline" id="consultation-timeline">
+                            <!-- Populated by JS -->
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Future Appointments Section -->
+                <section id="appointments-section" class="section">
+                    <h2 class="section-title"><i class="fa-solid fa-calendar-plus"></i> Citas Futuras</h2>
+                    <div id="no-patient-appointments" class="alert warning">
+                        <i class="fa-solid fa-triangle-exclamation"></i> Seleccione un paciente en la parte superior primero.
+                    </div>
+                    <div id="appointments-container" class="hidden">
+                        <form id="appointment-form" class="glass-form">
+                            <p class="subtitle">Puede registrar hasta 5 citas futuras para este paciente.</p>
+                            <div class="form-grid">
+                                <div class="input-group">
+                                    <label>Fecha de la Cita</label>
+                                    <input type="date" id="a-date" required>
+                                </div>
+                                <div class="input-group">
+                                    <label>Hora (Opcional)</label>
+                                    <input type="time" id="a-time">
+                                </div>
+                                <div class="input-group full-width">
+                                    <label>¿Qué se le hará en la visita?</label>
+                                    <input type="text" id="a-reason" required placeholder="Ej. Revisión general, Aplicación de refuerzo vacuna">
+                                </div>
+                            </div>
+                            <button type="submit" class="btn secondary-btn"><i class="fa-solid fa-calendar-check"></i> Programar Cita</button>
+                        </form>
+
+                        <div class="scheduled-appointments mt-2">
+                            <h3>Citas Programadas (<span id="appt-count">0</span>/5)</h3>
+                            <ul id="appointments-list" class="appt-list">
+                                <!-- Populated by JS -->
+                            </ul>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+    
+    <!-- Toast Notification -->
+    <div id="toast" class="toast">Mensaje aquí</div>
+
+    <script src="app.js"></script>
+</body>
+</html>
